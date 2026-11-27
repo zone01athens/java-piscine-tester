@@ -1,0 +1,28 @@
+name: Mirror verified Java piscine tester
+on: workflow_dispatch
+permissions:
+  contents: read
+  packages: write
+jobs:
+  mirror:
+    if: github.repository == 'zone01athens/java-full-stack-starter'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy and verify the pinned Platform tester
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REGISTRY_USER: ${{ github.actor }}
+          DIGEST: sha256:a0f7496280d72fe963b35e97a17e6447e4c8662a12d3df0d190bcd6335f5c87c
+        run: |
+          set -euo pipefail
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y skopeo
+          fi
+          auth="$RUNNER_TEMP/ghcr-auth.json"
+          trap 'test ! -f "$auth" || unlink "$auth"' EXIT
+          printf '%s' "$GH_TOKEN" | skopeo login --authfile "$auth" --username "$REGISTRY_USER" --password-stdin ghcr.io
+          dst=ghcr.io/zone01athens/java-piscine-tester
+          skopeo copy --preserve-digests --authfile "$auth" "docker://ghcr.io/01-edu/module-java@$DIGEST" "docker://$dst:latest"
+          actual=$(skopeo inspect --authfile "$auth" --no-tags --format '{{.Digest}}' "docker://$dst:latest")
+          test "$actual" = "$DIGEST"
