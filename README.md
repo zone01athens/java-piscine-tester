@@ -11,20 +11,20 @@ Complete the [13 piscine stages](PATH.md). GitHub tracks work. The Athens Platfo
 
 ## Install the Zone01 tester once
 
-Sign in to GitHub with the account invited to the Zone01 starter. In your browser, download both the archive and its checksum from the [Zone01 tester release](https://github.com/zone01athens/java-full-stack-starter/releases/tag/java-tester-a0f74962). Use your existing GitHub session. No personal access token or registry login is required. Verify the archive in the download directory:
+Download the archive and checksum from the [public Zone01 tester release](https://github.com/zone01athens/java-piscine-tester/releases/tag/java-tester-a0f74962-athens1). Verify the archive in the download directory:
 
 ```sh
 # Linux
-sha256sum -c java-piscine-tester-a0f74962.tar.gz.sha256
+sha256sum -c java-piscine-tester-a0f74962-athens1.tar.gz.sha256
 # macOS
-shasum -a 256 -c java-piscine-tester-a0f74962.tar.gz.sha256
+shasum -a 256 -c java-piscine-tester-a0f74962-athens1.tar.gz.sha256
 ```
 
 After the checksum passes, load the image into the engine that will run the tests. For Docker:
 
 ```sh
-docker load -i java-piscine-tester-a0f74962.tar.gz
-docker image inspect zone01athens/java-piscine-tester:a0f74962 --format '{{.Os}}/{{.Architecture}}'
+docker load -i java-piscine-tester-a0f74962-athens1.tar.gz
+docker image inspect zone01athens/java-piscine-tester:a0f74962-athens1 --format '{{.Os}}/{{.Architecture}}'
 ```
 
 Expected output: `linux/amd64`. For Podman, replace `docker` with `podman` in both commands.
